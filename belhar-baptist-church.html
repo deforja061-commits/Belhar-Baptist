@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belhar Baptist Church – Belhar, Cape Town</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-mid: #162b52;
+    --gold: #c8a96e;
+    --gold-light: #e2c99a;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --border: rgba(200, 169, 110, 0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── SKIP LINK ── */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.6rem 1.2rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    z-index: 9999;
+    border-radius: 0 0 4px 4px;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 0; outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  /* ── GLOBAL FOCUS ── */
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 2rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(200,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(22,43,82,0.6) 0%, transparent 60%);
+  }
+  .hero-cross {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.04;
+    pointer-events: none;
+  }
+  .hero-cross svg { width: 500px; height: 500px; }
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-lines::before,
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 50%;
+  }
+  .hero-lines::before { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .hero-lines::after  { width: 900px; height: 900px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-eyebrow {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.2s both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s 0.4s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: rgba(245,240,232,0.82);
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s 0.6s both;
+  }
+  .hero-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: var(--gold-light);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    animation: fadeUp 1s 0.8s both;
+  }
+  .hero-verse cite {
+    display: block;
+    font-style: normal;
+    font-size: 0.8em;
+    margin-top: 0.4rem;
+    opacity: 0.8;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2.2rem;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+    animation: fadeUp 1s 1s both;
+  }
+  .hero-cta:hover,
+  .hero-cta:focus-visible { background: var(--gold); color: var(--navy); outline-color: var(--cream); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,240,232,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeIn 2s 1.5s both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(200,169,110,0.6), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,31,60,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+    transition: all 0.3s;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-heading em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 2rem;
+  }
+
+  /* ── WELCOME ── */
+  .welcome { background: var(--warm-white); }
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .welcome-text p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 1.2rem;
+  }
+  .welcome-feature {
+    background: var(--navy);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-feature::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    color: rgba(200,169,110,0.08);
+    position: absolute;
+    top: -1rem; left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .welcome-feature blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.7;
+    color: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+  .welcome-feature cite {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'Crimson Pro', serif;
+    font-style: normal;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── ANNOUNCEMENTS ── */
+  .announcements { background: var(--cream); }
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .day-card {
+    background: var(--warm-white);
+    border-left: 3px solid var(--gold);
+    padding: 1.8rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .day-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(13,31,60,0.1); }
+  .day-card.sunday { background: var(--navy); border-left-color: var(--gold); grid-column: span 2; }
+  .day-name {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .day-card.sunday .day-name { color: var(--gold-light); }
+
+  /* Semantic event lists */
+  .event-list { list-style: none; padding: 0; margin: 0; }
+  .event-list li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+  .day-card.sunday .event-name { color: var(--cream); }
+  .event-time {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .day-card.sunday .event-time { color: var(--gold-light); }
+  .event-note {
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+  .day-card.sunday .event-note { color: rgba(245,240,232,0.65); }
+  .sunday-badge {
+    position: absolute;
+    top: 1.8rem; right: 1.8rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    font-weight: 600;
+  }
+
+  /* ── VISIT ── */
+  .visit { background: var(--warm-white); }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .map-frame {
+    width: 100%; height: 380px;
+    border: 0;
+    filter: grayscale(20%) contrast(1.05);
+  }
+  .info-block { margin-bottom: 2rem; }
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .info-block p, .info-block address {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-style: normal;
+  }
+  .info-block a { color: var(--gold); text-decoration: underline; }
+  .info-block a:hover,
+  .info-block a:focus-visible { color: var(--navy); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 3.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(200,169,110,0.2);
+  }
+  footer .footer-cross { color: var(--gold); font-size: 1.5rem; margin-bottom: 1rem; opacity: 0.6; }
+  footer .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  footer p { font-size: 0.85rem; color: rgba(245,240,232,0.6); letter-spacing: 0.1em; }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.75rem; }
+    .welcome-grid, .visit-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .day-card.sunday { grid-column: span 1; }
+    .week-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SKIP NAVIGATION – first focusable element on the page -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <a href="#" class="nav-brand" aria-label="Belhar Baptist Church – return to top">Belhar <span>Baptist</span></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#welcome">Welcome</a></li>
+    <li><a href="#announcements">Announcements</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO (page banner) -->
+<header class="hero">
+  <div class="hero-lines" aria-hidden="true"></div>
+  <div class="hero-cross" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <rect x="85" y="10" width="30" height="180" fill="white"/>
+      <rect x="20" y="60" width="160" height="30" fill="white"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Belhar, Cape Town · South Africa</p>
+    <h1 class="hero-title">Belhar<br><em>Baptist Church</em></h1>
+    <p class="hero-subtitle">A community rooted in faith, love, and the Word of God</p>
+    <blockquote class="hero-verse">
+      "For where two or three gather in my name, there am I with them."
+      <cite>Matthew 18:20</cite>
+    </blockquote>
+    <a href="#announcements" class="hero-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      View our weekly schedule
+    </a>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <!-- WELCOME -->
+  <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
+    <div class="section-inner">
+      <div class="welcome-grid">
+        <div class="welcome-text">
+          <p class="section-label" aria-hidden="true">Our Community</p>
+          <h2 class="section-heading" id="welcome-heading">A Place to <em>Belong</em></h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p>Belhar Baptist Church is a warm, welcoming congregation nestled in the heart of Belhar, Cape Town. We are a community of believers committed to knowing God deeply, growing together in His Word, and serving our neighbourhood with love.</p>
+          <p>Whether you're taking your first steps of faith or have walked with the Lord for many years, there is a place for you here. Come as you are — you are expected and you are welcome.</p>
+          <p>We gather week after week for worship, study, prayer, and fellowship — because we believe life is better lived in community.</p>
+        </div>
+        <aside aria-label="Visitor testimonial">
+          <div class="welcome-feature">
+            <blockquote>
+              "Lovely community church — with a sound doctrine."
+              <cite>— Church Visitor</cite>
+            </blockquote>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section class="announcements" id="announcements" aria-labelledby="schedule-heading">
+    <div class="section-inner">
+      <p class="section-label" aria-hidden="true">What's On</p>
+      <h2 class="section-heading" id="schedule-heading">Weekly <em>Schedule</em></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="font-size:1.05rem; color:var(--text-mid); max-width:560px;">
+        Join us throughout the week for worship, fellowship, and spiritual growth. All are welcome.
+      </p>
+
+      <div class="week-grid">
+
+        <!-- TUESDAY -->
+        <article class="day-card" aria-label="Tuesday events">
+          <h3 class="day-name">Tuesday</h3>
+          <ul class="event-list">
+            <li>
+              <span class="event-name">Community Outreach</span>
+              <time class="event-time" datetime="18:30">18:30 – 19:45</time>
+              <span class="event-note">Reaching out with the love of Christ</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- WEDNESDAY -->
+        <article class="day-card" aria-label="Wednesday events">
+          <h3 class="day-name">Wednesday</h3>
+          <ul class="event-list">
+            <li>
+              <span class="event-name">Bible Study &amp; Prayer</span>
+              <time class="event-time" datetime="18:30">18:30 – 19:30</time>
+              <span class="event-note">Grounding ourselves in the Word and prayer</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- FRIDAY -->
+        <article class="day-card" aria-label="Friday events">
+          <h3 class="day-name">Friday</h3>
+          <ul class="event-list">
+            <li>
+              <span class="event-name">Youth</span>
+              <time class="event-time" datetime="17:00">17:00 – 18:30</time>
+              <span class="event-note">For the young people of our congregation</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- SATURDAY -->
+        <article class="day-card" aria-label="Saturday events">
+          <h3 class="day-name">Saturday</h3>
+          <ul class="event-list">
+            <li>
+              <span class="event-name">Men's Fellowship</span>
+              <time class="event-time" datetime="17:30">17:30 – 19:00</time>
+              <span class="event-note">Every second Saturday</span>
+            </li>
+            <li>
+              <span class="event-name">Dance Practice</span>
+              <span class="event-time">Saturday Morning</span>
+            </li>
+            <li>
+              <span class="event-name">Church Cleaning</span>
+              <time class="event-time" datetime="11:00">From 11:00</time>
+              <span class="event-note">All hands on deck — serving together</span>
+            </li>
+            <li>
+              <span class="event-name">Worship Team Practice</span>
+              <span class="event-time">Saturday</span>
+              <span class="event-note">Preparing hearts for Sunday worship</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- SUNDAY -->
+        <article class="day-card sunday" aria-label="Sunday main service">
+          <h3 class="day-name">Sunday</h3>
+          <span class="sunday-badge" aria-label="Main Service">Main Service</span>
+          <ul class="event-list">
+            <li>
+              <span class="event-name">Morning Worship Service</span>
+              <time class="event-time" datetime="08:45">08:45 – 11:00</time>
+              <span class="event-note">Join us as we worship, learn, and fellowship together</span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit" aria-labelledby="visit-heading">
+    <div class="section-inner">
+      <div class="visit-grid">
+        <div>
+          <p class="section-label" aria-hidden="true">Find Us</p>
+          <h2 class="section-heading" id="visit-heading">Come <em>Visit</em></h2>
+          <div class="divider" aria-hidden="true"></div>
+
+          <div class="info-block">
+            <h3>Address</h3>
+            <address>
+              Belhar 16<br>
+              Belhar, Cape Town<br>
+              7493, South Africa
+            </address>
+          </div>
+
+          <div class="info-block">
+            <h3>Sunday Service</h3>
+            <p>Every Sunday —
+              <time datetime="08:45">8:45 AM</time> to <time datetime="11:00">11:00 AM</time>
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h3>Directions</h3>
+            <p>
+              <a href="https://maps.google.com/?q=Belhar+Baptist+Church+Cape+Town"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Open Belhar Baptist Church in Google Maps (opens in new tab)">
+                Open in Google Maps →
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Belhar+Baptist+Church+Cape+Town&zoom=15"
+            allowfullscreen
+            loading="lazy"
+            title="Map showing the location of Belhar Baptist Church in Belhar, Cape Town, South Africa"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-cross" aria-hidden="true">✝</p>
+  <p class="footer-name">Belhar Baptist Church</p>
+  <p>Belhar, Cape Town, South Africa</p>
+  <p style="margin-top:1rem;">Sundays at 08:45 — All Are Welcome</p>
+</footer>
+
+</body>
+</html>
